@@ -161,7 +161,8 @@ input[type='checkbox'] { width: 17px; height: 17px; margin: 0; accent-color: var
 .tooltip-row { overflow: hidden; text-overflow: ellipsis; }
 .tooltip-row > span:last-child { color: var(--muted); }
 .tooltip-key { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 3px; }
-.scroll-box { overflow: auto; }
+/* Positioned, so hidden labels inside scroll with it and do not widen the page. */
+.scroll-box { overflow: auto; position: relative; }
 .chart-card .scroll-box { max-height: 320px; }
 
 table { border-collapse: collapse; }
@@ -207,7 +208,7 @@ section > .card.scroll-box { margin-top: 10px; }
 .top-values .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Rows */
-.rows-box { overflow: auto; }
+.rows-box { overflow: auto; position: relative; }
 .rows-table { width: 100%; font-size: 14px; }
 .rows-table th { position: sticky; top: 0; z-index: 1; padding: 0 12px; height: 38px; background: var(--surface); box-shadow: inset 0 -1px var(--line); text-align: left; font-weight: 600; white-space: nowrap; }
 .rows-table th.number { text-align: right; }
