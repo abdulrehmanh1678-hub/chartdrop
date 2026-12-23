@@ -20,7 +20,7 @@ test('take the pictures', async ({ page }) => {
   await page.screenshot({ ...shot('columns'), fullPage: true });
   await page.getByRole('tab', { name: 'Rows' }).click();
   await page.getByRole('button', { name: 'Filter' }).click();
-  await page.getByRole('button', { name: 'Branch', exact: true }).click();
+  await page.getByRole('group', { name: 'Filters' }).getByRole('button', { name: 'Branch' }).click();
   await page.getByRole('button', { name: 'None' }).click();
   await page.getByRole('checkbox', { name: /Harbour/ }).check();
   await page.screenshot(shot('rows'));
