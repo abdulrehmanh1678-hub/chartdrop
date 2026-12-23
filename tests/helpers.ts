@@ -12,7 +12,7 @@ export function table(columns: Record<string, Cell[]>, more: Record<string, Part
       const type: ColumnType = name === 'date' ? 'date' : typeof first === 'number' ? 'number' : typeof first === 'boolean' ? 'boolean' : 'text';
       return {
         source, name, type, role: inferRole({ name, type }, present.length, new Set(present).size),
-        prefix: '', suffix: '', decimalMark: '.', dateOrder: 'dmy', dateOrderAmbiguous: false, ...more[name],
+        prefix: '', suffix: '', cents: false, decimalMark: '.', dateOrder: 'dmy', dateOrderAmbiguous: false, ...more[name],
       };
     }),
     rows: Array.from({ length }, (_, i) => names.map((n) => columns[n]![i]!)),

@@ -223,8 +223,9 @@ section > .card.scroll-box { margin-top: 10px; }
   .tile { border-left: 0; padding: 0; }
 }
 @media (max-width: 620px) {
-  .topbar { flex-wrap: wrap; gap: 8px; }
-  .logo { flex: 1; }
+  .topbar { flex-wrap: wrap; gap: 4px; padding-inline: 12px; }
+  .topbar .button { padding-inline: 9px; }
+  .logo { flex: 1; font-size: 16px; gap: 5px; }
   .file-name { order: 5; flex-basis: 100%; padding-left: 4px; border-left: 0; }
   .tiles { grid-template-columns: 1fr 1fr; }
 }

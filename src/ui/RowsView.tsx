@@ -50,7 +50,7 @@ export function RowsView({ table, raw }: { table: Table; raw: RawTable }) {
         <table className="rows-table" aria-rowcount={order.length + 1}>
           <thead>
             <tr>
-              <th scope="col" className="number">Line</th>
+              <th scope="col" className="number">Row</th>
               {table.columns.map((c) => {
                 const mine = sort?.source === c.source;
                 return (

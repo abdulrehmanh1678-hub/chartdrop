@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { applyFilters, type Filter } from '../src/lib/filter';
-import { axisFormatter, formatDate, formatNumber, formatPercent, formatShort } from '../src/lib/format';
+import { axisFormatter, formatDate, formatNumber, formatPercent, formatShort, labelFormatter } from '../src/lib/format';
 import { correlation, histogram, niceStep, numberStats, quantile } from '../src/lib/stats';
 import { autoBucket, bucketLabel, bucketStart, nextBucket, timeTicks } from '../src/lib/time';
 import { table } from './helpers';
@@ -60,6 +60,9 @@ describe('time', () => {
 test('numbers are written for people', () => {
   const usd = { prefix: '$', suffix: '' };
   expect([formatNumber(1234.5, usd), formatNumber(-3, usd), formatNumber(0.00123), formatNumber(1234.567), formatNumber(12.5, { prefix: '', suffix: '%' }), formatNumber(900, { prefix: 'Rs', suffix: '' })]).toEqual(['$1,234.50', '-$3', '0.00123', '1,234.57', '12.5%', 'Rs 900']);
+  expect([formatNumber(13, { ...usd, cents: true }), formatNumber(0, { ...usd, cents: true })]).toEqual(['$13.00', '$0.00']);
+  expect([12100, 7426.45, 316, 9.5].map(labelFormatter([12100, 9.5], { ...usd, cents: true }))).toEqual(['$12.1K', '$7.4K', '$316', '$9.50']);
+  expect([9350.4, 4500].map(labelFormatter([9350.4], { ...usd, cents: true }))).toEqual(['$9,350', '$4,500']);
   expect([formatShort(9999), formatShort(12_900, usd), formatShort(4_200_000)]).toEqual(['9,999', '$12.9K', '4.2M']);
   expect([0, 2000, 4000].map(axisFormatter([0, 2000, 4000]))).toEqual(['0', '2,000', '4,000']);
   expect([0, 5000, 10000].map(axisFormatter([0, 5000, 10000]))).toEqual(['0', '5K', '10K']);

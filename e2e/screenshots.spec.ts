@@ -10,7 +10,7 @@ test('take the pictures', async ({ page }) => {
   await page.goto('/');
   await page.screenshot(shot('landing'));
   await page.getByRole('button', { name: 'Try the sample' }).click();
-  await expect(page.getByRole('article')).toHaveCount(6);
+  await expect(page.getByRole('article')).toHaveCount(7);
   await page.getByRole('group', { name: /Line chart by month/ }).first().hover({ position: { x: 760, y: 120 } });
   await page.screenshot({ ...shot('charts'), fullPage: true });
   await page.mouse.move(0, 0);

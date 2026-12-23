@@ -49,6 +49,7 @@ describe('App', () => {
         "Order total by Product and Channel",
         "Rows by month and Channel",
         "Spread of Order total",
+        "Order total against Units by Channel",
         "How the numbers move together",
       ]
     `);

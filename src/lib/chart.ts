@@ -294,8 +294,7 @@ export function suggestCharts(table: Table): ChartSpec[] {
     .map((c) => ({ c, n: new Set(table.rows.map((r) => r[table.columns.indexOf(c)])).size }))
     .filter(({ n }) => n >= 2 && n <= 40)
     // Four to eight groups make the best bars, so columns near that size go first.
-    .sort((a, b) => Math.abs(a.n - 6) - Math.abs(b.n - 6))
-    .map(({ c, n }) => ({ c, n }));
+    .sort((a, b) => Math.abs(a.n - 6) - Math.abs(b.n - 6));
   const [d1, d2] = dimensions;
   const small = dimensions.find(({ n, c }) => n >= 2 && n <= 4 && c !== d1?.c);
   const y = main ? { y: main.source, agg: defaultAggregate(main) } : {};
@@ -306,7 +305,7 @@ export function suggestCharts(table: Table): ChartSpec[] {
   if (d2) charts.push(newChart({ kind: 'bar', x: d2.c.source, ...y, split: small && small.c !== d2.c && (!main || addsUp(defaultAggregate(main))) ? small.c.source : null }));
   if (time && small) charts.push(newChart({ kind: 'line', x: time.source, split: small.c.source }));
   if (main) charts.push(newChart({ kind: 'histogram', x: main.source }));
+  if (main && second) charts.push(newChart({ kind: 'scatter', x: second.source, y: main.source, split: small?.c.source ?? null }));
   if (measures.length >= 3) charts.push(newChart({ kind: 'correlation' }));
-  else if (main && second) charts.push(newChart({ kind: 'scatter', x: second.source, y: main.source }));
   return charts;
 }

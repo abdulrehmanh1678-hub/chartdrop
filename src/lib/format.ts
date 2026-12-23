@@ -7,7 +7,7 @@ const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 const compactFine = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
 
-type Affixes = Pick<Column, 'prefix' | 'suffix'>;
+type Affixes = Pick<Column, 'prefix' | 'suffix'> & Partial<Pick<Column, 'cents'>>;
 const NONE: Affixes = { prefix: '', suffix: '' };
 
 const wrap = (n: number, text: string, { prefix, suffix }: Affixes) =>
@@ -16,8 +16,8 @@ const wrap = (n: number, text: string, { prefix, suffix }: Affixes) =>
 /** A readable number: two decimals, or three significant digits when it is very small. */
 export function formatNumber(n: number, affixes: Affixes = NONE): string {
   const size = Math.abs(n);
-  const money = affixes.prefix !== '' && size < 1e6 && !Number.isInteger(Number(size.toFixed(2)));
-  const text = size !== 0 && size < 0.01 ? fine.format(size) : money ? size.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : full.format(size);
+  const money = affixes.cents || (affixes.prefix !== '' && size < 1e6 && !Number.isInteger(Number(size.toFixed(2))));
+  const text = size !== 0 && size < 0.005 ? fine.format(size) : money ? size.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : full.format(size);
   return wrap(n, text, affixes);
 }
 
@@ -31,7 +31,10 @@ export function formatShort(n: number, affixes: Affixes = NONE): string {
 /** One style for all the labels of a chart, so $12.1K never sits next to $7,426.45. */
 export function labelFormatter(values: number[], affixes: Affixes = NONE): (n: number) => string {
   const short = values.some((v) => Math.abs(v) >= 10_000);
-  return (n) => (short && Math.abs(n) >= 1000 ? wrap(n, compact.format(Math.abs(n)), affixes) : formatNumber(Math.abs(n) >= 100 ? Math.round(n) : n, affixes));
+  return (n) => {
+    const size = Math.abs(n);
+    return size < 100 ? formatNumber(n, affixes) : wrap(n, short && size >= 1000 ? compact.format(size) : whole.format(size), affixes);
+  };
 }
 
 /** One style for a whole axis: 0, 2,000, 4,000 or 0, 10K, 20K. */

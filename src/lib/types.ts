@@ -25,6 +25,8 @@ export interface ColumnFormat {
   /** Shown again on charts and statistics, e.g. "$" or "%". */
   prefix: string;
   suffix: string;
+  /** True when the column is money with cents, so $13 is written $13.00 next to $9.50. */
+  cents: boolean;
 }
 
 export interface Column extends ColumnFormat {

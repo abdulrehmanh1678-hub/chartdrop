@@ -69,7 +69,7 @@ e2e/         Browser tests that run the production build in Chrome
 
 Some choices worth knowing about:
 
-- **A recipe, not edits.** Cleaning is a pure function of the file and a small recipe. Nothing is changed in place, so any fix can be undone at any time and each row keeps its original line number.
+- **A recipe, not edits.** Cleaning is a pure function of the file and a small recipe. Nothing is changed in place, so any fix can be undone at any time and each row keeps its original row number.
 - **Charts are data first.** `scene.ts` produces a list of shapes. The screen, the SVG export and the report all draw that same list, and tests can check it without a browser.
 - **Honest charts.** A month without orders counts as zero in a total and as a gap in an average. The long tail is only gathered into "others" when the values really add up. Filters never change a series' colour.
 - **Exports are safe to open.** Text that a spreadsheet would run as a formula is disarmed, and everything from the file is escaped in the SVG and HTML.

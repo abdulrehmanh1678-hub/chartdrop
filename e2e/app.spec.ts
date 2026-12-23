@@ -24,7 +24,7 @@ const fits = (page: Page) => page.evaluate(() => document.documentElement.scroll
 test('the sample opens, charts respond to the pointer and nothing leaves the page', async ({ page }) => {
   const problems = watch(page);
   await openSample(page);
-  await expect(page.getByRole('article')).toHaveCount(6);
+  await expect(page.getByRole('article')).toHaveCount(7);
   const chart = page.getByRole('group', { name: /Line chart by month/ }).first();
   await chart.hover({ position: { x: 300, y: 100 } });
   await expect(page.locator('.tooltip')).toBeVisible();

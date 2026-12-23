@@ -14,6 +14,7 @@ const PLAIN_TEXT: ColumnFormat = {
   decimalMark: '.',
   prefix: '',
   suffix: '',
+  cents: false,
 };
 
 /** Each different value with how often it occurs. Columns repeat themselves, so this saves most of the work. */
@@ -87,7 +88,11 @@ export function inferFormat(values: string[], set: FormatOverrides = {}): Column
         const { winner, share } = majority<string>(present, (v) => parseNumber(v, decimalMark)?.[side] || null, '');
         return share >= 0.2 ? winner : '';
       };
-      return { ...base, type: 'number', decimalMark, prefix: affix('prefix'), suffix: affix('suffix') };
+      const prefix = affix('prefix');
+      const suffix = affix('suffix');
+      const isMoney = prefix !== '' || (suffix !== '' && suffix !== '%');
+      const cents = isMoney && [...present.keys()].some((v) => !Number.isInteger(parseNumber(v, decimalMark)?.value ?? 0));
+      return { ...base, type: 'number', decimalMark, prefix, suffix, cents };
     }
   }
   return base;

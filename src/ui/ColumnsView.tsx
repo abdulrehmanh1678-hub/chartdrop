@@ -29,7 +29,7 @@ function Detail({ column, profile }: { column: Column; profile: Profile }) {
       ['Middle half', `${formatNumber(detail.q1, column)} to ${formatNumber(detail.q3, column)}`],
       ['Std. deviation', formatNumber(detail.sd, column)],
       ['Total', formatNumber(detail.sum, column)],
-      ['Far from the rest', formatCount(detail.outliers)],
+      ['Outliers', formatCount(detail.outliers)],
     ];
     return (
       <>

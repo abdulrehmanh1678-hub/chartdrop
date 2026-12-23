@@ -21,7 +21,7 @@ describe('types', () => {
     const { types, table } = run('id,when,paid,price,city\n1,2025-01-02,yes,$4.50,Oslo\n2,2025-01-03,no,$5.00,Rome\n3,,yes,$12.25,Rome');
     expect(types).toEqual(['number', 'date', 'boolean', 'number', 'text']);
     expect(table.columns.map((c) => c.role)).toEqual(['id', 'time', 'dimension', 'measure', 'dimension']);
-    expect(table.columns[3]).toMatchObject({ prefix: '$', suffix: '' });
+    expect(table.columns[3]).toMatchObject({ prefix: '$', suffix: '', cents: true });
   });
 
   test('keeps codes with leading zeros, long digits and phone numbers as text', () => {
@@ -66,7 +66,7 @@ describe('fixes', () => {
     expect(r.text.slice(0, 3)).toEqual([['Oslo', '10'], ['Oslo', ''], ['Rome', '']]);
     expect(r.rawRows).toBe(11);
     expect(['trim', 'mergeVariants', 'dropDuplicates', 'dropEmptyRows', 'dropEmptyColumns', 'invalid-1'].map(r.count)).toEqual([1, 1, 1, 1, 1, 1]);
-    // Every row can be traced to its line: line 2 is source row 0.
+    // Every row can be traced back to the file.
     expect(r.table.sourceRows.slice(0, 3)).toEqual([0, 2, 4]);
   });
 
