@@ -257,17 +257,18 @@ function histogramScene(data: HistogramData, width: number, height: number, them
   const ticks = niceTicks(0, Math.max(...bins.map((b) => b.count)), 4).filter(Number.isInteger);
   const tick = axisFormatter(ticks);
   const left = Math.max(...ticks.map((t) => textWidth(tick(t)))) + 14;
-  const right = width - 14;
+  const single = bins.length === 1;
+  const edges = [...bins.map((b) => b.from), ...(single ? [] : [bins.at(-1)!.to])];
+  const edge = axisFormatter(edges, value);
+  // The last label is centred on the last edge, so it needs half its width to the right of it.
+  const right = width - 8 - Math.max(...edges.map((e) => textWidth(edge(e)))) * 0.6;
   const top = 22;
   const bottom = height - 26;
   const hi = ticks[ticks.length - 1]!;
   const atY = (v: number) => bottom - (v / hi) * (bottom - top);
   const shapes = valueAxis(ticks, left, right, atY, tick, theme);
   const slot = (right - left) / bins.length;
-  const single = bins.length === 1;
   const wide = single ? 24 : Math.max(1, slot - 2);
-  const edges = [...bins.map((b) => b.from), ...(single ? [] : [bins.at(-1)!.to])];
-  const edge = axisFormatter(edges, value);
   const every = Math.ceil((Math.max(...edges.map((e) => textWidth(edge(e)))) + 14) / slot);
   const targets: Target[] = [];
   const range = (b: (typeof bins)[number]) => (single ? edge(b.from) : `${edge(b.from)} to ${edge(b.to)}`);

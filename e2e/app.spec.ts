@@ -38,7 +38,7 @@ test('labels never overlap or run out of a chart', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await openSample(page);
-    const faults = await page.evaluate(() =>
+    const faults = () => page.evaluate(() =>
       [...document.querySelectorAll('.plot svg')].flatMap((svg) => {
         const box = svg.getBoundingClientRect();
         const texts = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
@@ -48,7 +48,14 @@ test('labels never overlap or run out of a chart', async ({ page }) => {
         return [...out, ...clash];
       }),
     );
-    expect(faults, `at ${width}px`).toEqual([]);
+    expect(await faults(), `at ${width}px`).toEqual([]);
+    // A filter changes every axis, so the same has to hold for the new labels.
+    await page.getByRole('button', { name: 'Filter' }).click();
+    await page.getByRole('button', { name: 'Branch' }).click();
+    await page.getByRole('button', { name: 'None' }).click();
+    await page.getByRole('checkbox', { name: /Harbour/ }).check();
+    await expect(page.getByText('312 of 888 rows')).toBeVisible();
+    expect(await faults(), `filtered, at ${width}px`).toEqual([]);
   }
 });
 
