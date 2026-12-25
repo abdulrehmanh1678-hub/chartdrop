@@ -30,7 +30,8 @@ async function openText(csv: string, name = 'shop.csv') {
   const user = userEvent.setup();
   render(<App />);
   await user.upload(screen.getByLabelText('CSV file'), new File([csv], name, { type: 'text/csv' }));
-  await screen.findByRole('heading', { level: 1, name });
+  const heading = await screen.findByRole('heading', { level: 1, name });
+  await waitFor(() => expect(document.activeElement).toBe(heading));
   return user;
 }
 
@@ -65,6 +66,13 @@ describe('App', () => {
     fireEvent.change(screen.getByLabelText(/Paste rows/), { target: { value: 'a\tb\n1\t2\n3\t4' } });
     await user.click(screen.getByRole('button', { name: 'Use this data' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'pasted-data.csv' })).toBeTruthy();
+  });
+
+  test('takes the focus to the name of each file that is opened', async () => {
+    await openText(CSV);
+    fireEvent.drop(document.body, { dataTransfer: { files: [new File(['A,B\n1,2\n3,4'], 'second.csv', { type: 'text/csv' })] } });
+    const heading = await screen.findByRole('heading', { level: 1, name: 'second.csv' });
+    await waitFor(() => expect(document.activeElement).toBe(heading));
   });
 
   test('opens a file dropped on the page', async () => {

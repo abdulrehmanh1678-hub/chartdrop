@@ -95,6 +95,13 @@ export function App() {
   const filters = work?.filters;
   const shown = useMemo(() => (result && filters ? applyFilters(result.table, filters) : null), [result, filters]);
 
+  // A newly opened file takes the focus to its name, so that a screen reader says it. The heading appears a render or
+  // two after the file has been read, because the clean-up is worked out in between.
+  const ready = Boolean(result && shown);
+  useEffect(() => {
+    if (ready) heading.current?.focus();
+  }, [raw, ready]);
+
   const open = async (name: string, read: () => RawTable | Promise<RawTable>) => {
     setBusy(true);
     setError(null);
@@ -104,7 +111,6 @@ export function App() {
       setWork({ name, raw: table, recipe: start, filters: [], charts: suggestCharts(clean(table, start).table) });
       setTab('charts');
       setMessage(null);
-      requestAnimationFrame(() => heading.current?.focus());
     } catch (e) {
       setWork(null);
       setError(e instanceof Error ? e.message : 'This file could not be read.');

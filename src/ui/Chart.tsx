@@ -39,12 +39,13 @@ export function Chart({ scene }: { scene: Scene }) {
   };
   const onKey = (e: KeyboardEvent) => {
     const last = scene.targets.length - 1;
-    const next = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: last }[e.key];
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -Infinity, End: Infinity }[e.key];
     if (e.key === 'Escape') setActive(-1);
-    if (next === undefined) return;
+    if (step === undefined) return;
     e.preventDefault();
     setByKeyboard(true);
-    setActive(Math.max(0, Math.min(last, next)));
+    // From the newest value, so that two quick presses are two steps.
+    setActive((now) => Math.max(0, Math.min(last, now + step)));
   };
 
   const right = target && target.x > scene.width * 0.55;
